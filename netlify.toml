@@ -3,6 +3,9 @@
   publish = "dist"
   functions = "functions"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "NOTIFICATION_EMAIL,GROQ_MODEL,RESEND_FROM_EMAIL"
+
 [functions]
   node_bundler = "esbuild"
 
