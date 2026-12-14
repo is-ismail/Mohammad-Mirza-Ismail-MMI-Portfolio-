@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,
+                 initial-scale=1.0,
+                 viewport-fit=cover">
+
+    <title>MMI Voice AI</title>
+
+    <style>
+
+        /* =================================
+           RESET
+        ================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+
+            margin: 0 !important;
+            padding: 0 !important;
+
+            width: 100%;
+            height: 100%;
+
+            min-width: 0;
+            min-height: 0;
+
+            background: #10130f !important;
+
+            overflow-x: hidden;
+            overflow-y: auto;
+
+            overscroll-behavior: contain;
+
+            -webkit-overflow-scrolling: touch;
+
+            color-scheme: dark;
+        }
+
+
+        /* =================================
+           WIDGET CONTAINER
+        ================================= */
+
+        atoms-widget {
+
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            max-width: 100%;
+            max-height: 100%;
+
+            min-width: 0;
+            min-height: 0;
+
+            touch-action: auto;
+        }
+
+
+        /* =================================
+           SCROLLBAR
+        ================================= */
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #10130f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+
+            background: #414b35;
+
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c6f568;
+        }
+
+        html {
+
+            scrollbar-width: thin;
+
+            scrollbar-color:
+                #414b35 #10130f;
+        }
+
+
+        /* =================================
+           TABLETS
+        ================================= */
+
+        @media screen and (max-width: 768px) {
+
+            atoms-widget {
+
+                width: 100%;
+                height: 100%;
+
+                max-width: 100%;
+            }
+
+        }
+
+
+        /* =================================
+           MOBILE PHONES
+        ================================= */
+
+        @media screen and (max-width: 600px) {
+
+            html,
+            body {
+
+                width: 100%;
+                height: 100%;
+            }
+
+            atoms-widget {
+
+                width: 100%;
+                height: 100%;
+
+                min-width: 0;
+                min-height: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- =================================
+         SMALLEST.AI AGENT
+    ================================= -->
+
+    <atoms-widget
+        assistant-id="6b202fc6e31da1d88dc0cb99">
+    </atoms-widget>
+
+
+    <!-- =================================
+         SMALLEST.AI SDK
+    ================================= -->
+
+    <script
+        src="https://unpkg.com/atoms-widget-core@latest/dist/embed/widget.umd.js">
+    </script>
+
+
+    <!-- =================================
+         CHAT SCROLLING SUPPORT
+    ================================= -->
+
+    <script>
+
+        const widget = document.querySelector(
+            "atoms-widget"
+        );
+
+        const observedRoots = new WeakSet();
+
+        const updatedElements = new WeakSet();
+
+        let refreshScheduled = false;
+
+
+        /* =============================
+           FIND SCROLLABLE CONTAINERS
+        ============================= */
+
+        function inspectScrollableElements(root) {
+
+            if (!root) return;
+
+            const elements = root.querySelectorAll("*");
+
+            elements.forEach(element => {
+
+                if (element.shadowRoot) {
+
+                    observeRoot(element.shadowRoot);
+
+                    inspectScrollableElements(
+                        element.shadowRoot
+                    );
+
+                }
+
+                const computedStyle =
+                    window.getComputedStyle(element);
+
+                const isScrollable =
+                    computedStyle.overflowY === "auto" ||
+                    computedStyle.overflowY === "scroll";
+
+                if (
+                    isScrollable &&
+                    !updatedElements.has(element)
+                ) {
+
+                    updatedElements.add(element);
+
+                    element.style.minHeight = "0";
+
+                    element.style.overflowY = "auto";
+
+                    element.style.overscrollBehaviorY =
+                        "contain";
+
+                    element.style.scrollbarWidth =
+                        "thin";
+
+                    element.style.scrollbarColor =
+                        "#414b35 #10130f";
+
+                    element.style.setProperty(
+                        "-webkit-overflow-scrolling",
+                        "touch"
+                    );
+
+                }
+
+            });
+
+        }
+
+
+        /* =============================
+           REFRESH WIDGET
+        ============================= */
+
+        function refreshWidget() {
+
+            inspectScrollableElements(widget);
+
+            if (widget.shadowRoot) {
+
+                observeRoot(widget.shadowRoot);
+
+                inspectScrollableElements(
+                    widget.shadowRoot
+                );
+
+            }
+
+        }
+
+
+        /* =============================
+           SCHEDULE REFRESH
+        ============================= */
+
+        function scheduleRefresh() {
+
+            if (refreshScheduled) return;
+
+            refreshScheduled = true;
+
+            requestAnimationFrame(() => {
+
+                refreshScheduled = false;
+
+                refreshWidget();
+
+            });
+
+        }
+
+
+        /* =============================
+           WATCH CHAT CHANGES
+        ============================= */
+
+        function observeRoot(root) {
+
+            if (!root || observedRoots.has(root)) {
+                return;
+            }
+
+            observedRoots.add(root);
+
+            const observer = new MutationObserver(
+                scheduleRefresh
+            );
+
+            observer.observe(root, {
+
+                childList: true,
+
+                subtree: true
+
+            });
+
+        }
+
+
+        /* =============================
+           INITIALIZE WIDGET
+        ============================= */
+
+        customElements.whenDefined(
+            "atoms-widget"
+        ).then(() => {
+
+            observeRoot(widget);
+
+            refreshWidget();
+
+            setTimeout(refreshWidget, 500);
+
+            setTimeout(refreshWidget, 1500);
+
+            setTimeout(refreshWidget, 3000);
+
+        });
+
+
+        /* =============================
+           RESPONSIVE RESIZE
+        ============================= */
+
+        window.addEventListener(
+            "resize",
+            scheduleRefresh
+        );
+
+
+        /* =============================
+           ESCAPE KEY SUPPORT
+        ============================= */
+
+        document.addEventListener(
+            "keydown",
+            event => {
+
+                if (event.key === "Escape") {
+
+                    window.parent.postMessage(
+                        "mmi-close",
+                        window.location.origin
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

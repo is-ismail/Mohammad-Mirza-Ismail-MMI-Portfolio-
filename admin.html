@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>MMI | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="./admin.css">
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+
+    <section id="loginScreen" class="login-screen">
+        <div class="login-card">
+
+            <div class="logo">MMI<span>.</span></div>
+            <span class="eyebrow">PRIVATE ADMIN CONSOLE</span>
+
+            <h1>Welcome back.</h1>
+            <p>Sign in to manage your portfolio.</p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email"
+                    autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" required>
+
+                <button type="submit" id="loginButton"
+                    class="primary-btn">
+                    Sign In ↗
+                </button>
+
+                <p id="loginStatus" class="status" role="status"></p>
+
+            </form>
+
+            <a href="./index.html" class="back-link">
+                ← Back to Portfolio
+            </a>
+
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="dashboard hidden">
+
+        <aside class="sidebar">
+
+            <div class="logo">MMI<span>.</span></div>
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="navigation">
+
+                <button class="nav-item active" data-section="overview">
+                    ◈ Overview
+                </button>
+
+                <button class="nav-item" data-section="messages">
+                    ✉ Messages
+                </button>
+
+                <button class="nav-item" data-section="analytics">
+                    ◫ Analytics
+                </button>
+
+                <button class="nav-item" data-section="certifications">
+                    ☆ Certifications
+                </button>
+
+                <button class="nav-item" data-section="ai">
+                    ✦ Smallest.ai
+                </button>
+
+                <button class="nav-item" data-section="settings">
+                    ⚙ Settings
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="./index.html" target="_blank" rel="noopener">
+                    View Portfolio ↗
+                </a>
+
+                <button id="logoutButton" class="logout-btn">
+                    Sign Out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="eyebrow">MMI CONTROL CENTER</span>
+                    <h2 id="pageTitle">Overview</h2>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="avatar">MI</div>
+
+                    <div>
+                        <strong>Mirza Ismail</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+            <p id="dashboardStatus" class="status" role="status"></p>
+
+            <!-- OVERVIEW -->
+
+            <section id="overview" class="page-section">
+
+                <div class="welcome-card">
+                    <span class="eyebrow">YOUR WORKSPACE</span>
+
+                    <h1>Welcome back, Mirza<span>.</span></h1>
+
+                    <p>
+                        Manage your portfolio, conversations
+                        and digital presence.
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <p>Total Messages</p>
+                        <h2 id="totalMessages">—</h2>
+                        <small>All received messages</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Unread Messages</p>
+                        <h2 id="unreadMessages">—</h2>
+                        <small>Awaiting your attention</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Read Messages</p>
+                        <h2 id="readMessages">—</h2>
+                        <small>Reviewed conversations</small>
+                    </article>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>Recent Messages</h2>
+
+                        <button id="viewAllMessages"
+                            class="secondary-btn">
+                            View All ↗
+                        </button>
+                    </div>
+
+                    <div id="recentMessages"></div>
+
+                </div>
+
+            </section>
+
+            <!-- MESSAGES -->
+
+            <section id="messages" class="page-section hidden">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>Message Inbox</h2>
+
+                        <button id="refreshMessages"
+                            class="secondary-btn">
+                            Refresh ↻
+                        </button>
+                    </div>
+
+                    <div class="toolbar">
+
+                        <input type="search" id="searchMessages"
+                            placeholder="Search messages..."
+                            aria-label="Search messages">
+
+                        <select id="filterMessages"
+                            aria-label="Filter messages">
+                            <option value="all">All Messages</option>
+                            <option value="unread">Unread</option>
+                            <option value="read">Read</option>
+                        </select>
+
+                    </div>
+
+                    <div id="messageList"></div>
+
+                </div>
+
+            </section>
+
+            <!-- ANALYTICS -->
+
+            <section id="analytics" class="page-section hidden">
+
+                <div class="analytics-header">
+
+                    <div>
+                        <span class="eyebrow">PORTFOLIO INTELLIGENCE</span>
+                        <h1>Visitor Analytics<span>.</span></h1>
+                        <p>Understand how visitors interact with your portfolio.</p>
+                    </div>
+
+                    <div class="analytics-controls">
+
+                        <select id="analyticsDateRange"
+                            aria-label="Analytics date range">
+                            <option value="1">Today</option>
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                            <option value="all">All time</option>
+                        </select>
+
+                        <button id="refreshAnalytics" class="secondary-btn">
+                            Refresh ↻
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="analytics-connection">
+
+                    <div class="analytics-connection-left">
+                        <span id="analyticsConnectionDot"
+                            class="connection-dot"></span>
+
+                        <span id="analyticsConnectionStatus">
+                            Awaiting connection
+                        </span>
+                    </div>
+
+                    <small id="analyticsLastUpdated">
+                        Not updated yet
+                    </small>
+
+                </div>
+
+                <p id="analyticsStatus" class="status" role="status"></p>
+
+                <!-- KEY METRICS -->
+
+                <div class="analytics-stats-grid">
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Unique Visitors</span>
+                            <span class="analytics-stat-icon">◎</span>
+                        </div>
+                        <h2 id="analyticsUniqueVisitors">—</h2>
+                        <small>Distinct visitor IDs</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Page Views</span>
+                            <span class="analytics-stat-icon">◫</span>
+                        </div>
+                        <h2 id="analyticsPageViews">—</h2>
+                        <small>Total recorded page views</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Sessions</span>
+                            <span class="analytics-stat-icon">◷</span>
+                        </div>
+                        <h2 id="analyticsSessions">—</h2>
+                        <small>Distinct session IDs</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Today's Visitors</span>
+                            <span class="analytics-stat-icon">↗</span>
+                        </div>
+                        <h2 id="analyticsTodayVisitors">—</h2>
+                        <small>Visitors today</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Resume Downloads</span>
+                            <span class="analytics-stat-icon">↓</span>
+                        </div>
+                        <h2 id="analyticsResumeDownloads">—</h2>
+                        <small>Resume download events</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>AI Interactions</span>
+                            <span class="analytics-stat-icon">✦</span>
+                        </div>
+                        <h2 id="analyticsAIOpens">—</h2>
+                        <small>Voice assistant opens</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Contact Submissions</span>
+                            <span class="analytics-stat-icon">✉</span>
+                        </div>
+                        <h2 id="analyticsContactSubmissions">—</h2>
+                        <small>Recorded submission events</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <div class="analytics-stat-top">
+                            <span>Project Clicks</span>
+                            <span class="analytics-stat-icon">⌘</span>
+                        </div>
+                        <h2 id="analyticsProjectClicks">—</h2>
+                        <small>Project engagement</small>
+                    </article>
+
+                </div>
+
+                <!-- TRAFFIC CHART -->
+
+                <div class="panel analytics-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Traffic Overview</h2>
+                            <p class="analytics-subtitle">
+                                Daily visitors and page views
+                            </p>
+                        </div>
+
+                        <span class="analytics-tag">TRAFFIC</span>
+                    </div>
+
+                    <div class="analytics-chart-container analytics-chart-large">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+
+                </div>
+
+                <!-- DEVICE AND BROWSER -->
+
+                <div class="analytics-two-column">
+
+                    <div class="panel analytics-panel">
+
+                        <h2>Device Distribution</h2>
+                        <p class="analytics-subtitle">Page views by device type</p>
+
+                        <div class="analytics-chart-container">
+                            <canvas id="deviceChart"></canvas>
+                        </div>
+
+                        <div id="deviceBreakdown" class="analytics-breakdown"></div>
+
+                    </div>
+
+                    <div class="panel analytics-panel">
+
+                        <h2>Browser Distribution</h2>
+                        <p class="analytics-subtitle">Page views by browser</p>
+
+                        <div class="analytics-chart-container">
+                            <canvas id="browserChart"></canvas>
+                        </div>
+
+                        <div id="browserBreakdown" class="analytics-breakdown"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- LOCATION AND OPERATING SYSTEM -->
+
+                <div class="analytics-two-column">
+
+                    <div class="panel analytics-panel">
+
+                        <h2>Visitor Geography</h2>
+                        <p class="analytics-subtitle">Page views by country</p>
+
+                        <div id="countryBreakdown"
+                            class="analytics-breakdown"></div>
+
+                        <p class="analytics-note">
+                            Geographic information is approximate
+                            and may be unavailable.
+                        </p>
+
+                    </div>
+
+                    <div class="panel analytics-panel">
+
+                        <h2>Operating Systems</h2>
+                        <p class="analytics-subtitle">Page views by platform</p>
+
+                        <div id="osBreakdown"
+                            class="analytics-breakdown"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- REFERRALS AND SECTIONS -->
+
+                <div class="analytics-two-column">
+
+                    <div class="panel analytics-panel">
+
+                        <h2>Traffic Sources</h2>
+                        <p class="analytics-subtitle">Where your visitors came from</p>
+
+                        <div id="trafficSources"
+                            class="analytics-breakdown"></div>
+
+                    </div>
+
+                    <div class="panel analytics-panel">
+
+                        <h2>Popular Sections</h2>
+                        <p class="analytics-subtitle">Most explored portfolio sections</p>
+
+                        <div id="popularSections"
+                            class="analytics-breakdown"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- ENGAGEMENT -->
+
+                <div class="panel analytics-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Portfolio Engagement</h2>
+                            <p class="analytics-subtitle">
+                                Recorded visitor interactions
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-engagement-grid">
+
+                        <article class="engagement-card">
+                            <span>Resume</span>
+                            <strong id="engagementResume">—</strong>
+                        </article>
+
+                        <article class="engagement-card">
+                            <span>Projects</span>
+                            <strong id="engagementProjects">—</strong>
+                        </article>
+
+                        <article class="engagement-card">
+                            <span>Certificates</span>
+                            <strong id="engagementCertificates">—</strong>
+                        </article>
+
+                        <article class="engagement-card">
+                            <span>Social Links</span>
+                            <strong id="engagementSocial">—</strong>
+                        </article>
+
+                        <article class="engagement-card">
+                            <span>Voice AI</span>
+                            <strong id="engagementAI">—</strong>
+                        </article>
+
+                        <article class="engagement-card">
+                            <span>Contact</span>
+                            <strong id="engagementContact">—</strong>
+                        </article>
+
+                    </div>
+
+                    <div class="analytics-chart-container">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+
+                </div>
+
+                <!-- VISITOR ACTIVITY -->
+
+                <div class="panel analytics-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p class="analytics-subtitle">
+                                Latest 50 recorded events
+                            </p>
+                        </div>
+
+                        <button id="exportAnalytics"
+                            class="secondary-btn" disabled>
+                            Export CSV ↓
+                        </button>
+
+                    </div>
+
+                    <div class="analytics-table-wrapper">
+
+                        <table class="analytics-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Details</th>
+                                    <th>Device</th>
+                                    <th>Browser</th>
+                                    <th>Country</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="analyticsActivityBody">
+                                <tr>
+                                    <td colspan="6">No activity loaded.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <footer class="analytics-footer">
+                    MMI Control Center · Supabase Analytics
+                </footer>
+
+            </section>
+
+           <!-- =====================================
+     CERTIFICATION MANAGEMENT
+====================================== -->
+
+<section id="certifications" class="page-section hidden">
+
+    <div class="cert-admin-header">
+
+        <div>
+            <span class="eyebrow">PROFESSIONAL DEVELOPMENT</span>
+            <h1>Certifications<span>.</span></h1>
+
+            <p>Manage your professional credentials and learning journey.</p>
+        </div>
+
+        <button id="addCertificate" class="primary-btn">
+            + Add Certificate
+        </button>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="cert-admin-stats">
+
+        <article class="stat-card">
+            <p>Total Certifications</p>
+            <h2 id="certTotal">—</h2>
+            <small>All credentials</small>
+        </article>
+
+        <article class="stat-card">
+            <p>Completed</p>
+            <h2 id="certCompleted">—</h2>
+            <small>Successfully completed</small>
+        </article>
+
+        <article class="stat-card">
+            <p>In Progress</p>
+            <h2 id="certOngoing">—</h2>
+            <small>Currently pursuing</small>
+        </article>
+
+        <article class="stat-card">
+            <p>Published</p>
+            <h2 id="certPublished">—</h2>
+            <small>Visible to portfolio visitors</small>
+        </article>
+
+    </div>
+
+    <!-- STATUS -->
+
+    <p id="certAdminStatus" class="status" role="status"></p>
+
+    <!-- ADD / EDIT CERTIFICATE FORM -->
+
+    <div id="certificateEditor" class="panel hidden">
+
+        <div class="panel-header">
+
+            <h2 id="certificateEditorTitle">
+                Add Certification
+            </h2>
+
+            <button id="closeCertificateEditor"
+                type="button"
+                class="secondary-btn">
+                Close ✕
+            </button>
+
+        </div>
+
+        <form id="certificateForm" class="cert-admin-form">
+
+            <div class="cert-form-grid">
+
+                <div class="cert-form-field full-width">
+                    <label for="certTitle">Certification Title *</label>
+
+                    <input id="certTitle"
+                        name="title"
+                        maxlength="200"
+                        placeholder="Machine Learning Specialization"
+                        required>
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certOrganization">Organization *</label>
+
+                    <input id="certOrganization"
+                        name="organization"
+                        maxlength="150"
+                        placeholder="Stanford Online"
+                        required>
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certCategory">Category</label>
+
+                    <input id="certCategory"
+                        name="category"
+                        placeholder="Machine Learning"
+                        maxlength="100">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certStatus">Completion Status *</label>
+
+                    <select id="certStatus" name="status" required>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certDateLabel">Date Label</label>
+
+                    <input id="certDateLabel"
+                        name="date_label"
+                        maxlength="200"
+                        placeholder="Issued December 2026">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certIssueDate">Issue Date</label>
+
+                    <input id="certIssueDate"
+                        name="issue_date"
+                        type="date">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certCompletionDate">Completion Date</label>
+
+                    <input id="certCompletionDate"
+                        name="completion_date"
+                        type="date">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certExpiryDate">Expiry Date</label>
+
+                    <input id="certExpiryDate"
+                        name="expiry_date"
+                        type="date">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certCredentialId">Credential ID</label>
+
+                    <input id="certCredentialId"
+                        name="credential_id"
+                        maxlength="150"
+                        placeholder="Certificate identifier">
+
+                </div>
+
+                <div class="cert-form-field full-width">
+
+                    <label for="certCredentialUrl">Credential URL</label>
+
+                    <input id="certCredentialUrl"
+                        name="credential_url"
+                        maxlength="1000"
+                        placeholder="https://... or certificates/flutter.pdf">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certLinkLabel">Link Label</label>
+
+                    <input id="certLinkLabel"
+                        name="link_label"
+                        maxlength="80"
+                        placeholder="View Credential">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certOrder">Display Order</label>
+
+                    <input id="certOrder"
+                        name="display_order"
+                        type="number"
+                        min="0"
+                        max="99999"
+                        value="0">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certLogoText">Logo Text</label>
+
+                    <input id="certLogoText"
+                        name="logo_text"
+                        maxlength="8"
+                        placeholder="DL">
+
+                </div>
+
+                <div class="cert-form-field">
+
+                    <label for="certLogoClass">Logo Style</label>
+
+                    <input id="certLogoClass"
+                        name="logo_class"
+                        maxlength="80"
+                        placeholder="deeplearning-logo">
+
+                </div>
+
+                <div class="cert-form-field full-width">
+
+                    <label for="certTags">Skills / Tags</label>
+
+                    <input id="certTags"
+                        name="tags"
+                        maxlength="500"
+                        placeholder="Python, Machine Learning, AI">
+
+                    <small>Separate each skill with a comma.</small>
+
+                </div>
+
+                <div class="cert-form-field full-width">
+
+                    <label for="certDescription">Description</label>
+
+                    <textarea id="certDescription"
+                        name="description"
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="What did you learn from this certification?"></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- FILE UPLOAD -->
+
+            <div class="certificate-upload">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Upload Certificate</h3>
+
+                <p>PDF, JPG, PNG or WebP · Maximum 10 MB</p>
+
+                <input type="file"
+                    id="certFile"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+                <small id="certFileInfo">
+                    No certificate file selected.
+                </small>
+
+            </div>
+
+            <!-- PUBLISHING -->
+
+            <label class="cert-publish-option">
+
+                <input type="checkbox"
+                    id="certIsPublished"
+                    name="is_published">
+
+                <div>
+                    <strong>Publish to Portfolio</strong>
+
+                    <small>
+                        Make this certification visible to public visitors.
+                    </small>
+                </div>
+
+            </label>
+
+            <div class="cert-form-actions">
+
+                <button type="button"
+                    id="cancelCertificate"
+                    class="secondary-btn">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                    id="saveCertificate"
+                    class="primary-btn">
+                    Save Certification ↗
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- CERTIFICATE LIST -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h2>Certification Library</h2>
+
+            <button id="refreshCertificates"
+                class="secondary-btn">
+                Refresh ↻
+            </button>
+
+        </div>
+
+        <div class="cert-admin-toolbar">
+
+            <input type="search"
+                id="searchCertificates"
+                placeholder="Search certifications..."
+                aria-label="Search certifications">
+
+            <select id="filterCertificates"
+                aria-label="Filter certifications">
+
+                <option value="all">All Certifications</option>
+
+                <option value="completed">Completed</option>
+
+                <option value="in_progress">In Progress</option>
+
+                <option value="published">Published</option>
+
+                <option value="draft">Unpublished</option>
+
+            </select>
+
+        </div>
+
+        <div id="certificateList" class="cert-admin-grid">
+
+            <p class="empty-state">
+                Loading certifications...
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- SMALLEST AI -->
+
+            <section id="ai" class="page-section hidden">
+
+                <div class="panel feature-panel">
+
+                    <span class="feature-icon">✦</span>
+
+                    <h2>MMI Voice AI</h2>
+
+                    <p>Manage your Smallest.ai portfolio assistant.</p>
+
+                    <a href="https://atoms.smallest.ai/"
+                        target="_blank" rel="noopener noreferrer"
+                        class="primary-btn">
+                        Open Smallest.ai ↗
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- SETTINGS -->
+
+            <section id="settings" class="page-section hidden">
+
+                <div class="panel">
+
+                    <h2>Account Settings</h2>
+
+                    <div class="setting-row">
+                        <span>Account Email</span>
+                        <strong id="adminEmail">—</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Account Role</span>
+                        <strong>Administrator</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Authentication</span>
+                        <strong>Supabase Auth</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Database</span>
+                        <strong>Supabase PostgreSQL</strong>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Analytics Storage</span>
+                        <strong>Supabase</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </section>
+
+    <!-- CHART.JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <script type="module" src="./js/admin.js"></script>
+
+</body>
+</html>

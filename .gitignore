@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.netlify/
+
+# Development and backup files
+.env.*
+!.env.example
+*-backup.txt
+*.bak
+*.backup
+test-email.cjs
+
+functions/test.mjs
