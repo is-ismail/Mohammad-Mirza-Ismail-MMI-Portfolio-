@@ -1040,3 +1040,12 @@ html[data-theme="light"] {
     object-fit: cover;
     border-radius: inherit;
 }
+/* Prevent overlap with Netlify branding */
+#mmi-chat-toggle {
+    bottom: 85px !important;
+}
+
+#mmi-chat-panel {
+    bottom: 160px !important;
+    max-height: calc(100dvh - 180px);
+}
